@@ -18,7 +18,6 @@ const Income = () => {
     date: "",
   });
 
-  // ✅ Fetch all income
   const fetchIncomes = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -26,7 +25,7 @@ const Income = () => {
         `${import.meta.env.VITE_BACKEND_URL}/income/get-income`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      console.log("Income Data:", res.data); // Debugging ke liye
+      console.log("Income Data:", res.data); 
       setIncomes(res.data.incomes || res.data || []);
     } catch (error) {
       console.error("Income Fetch Error:", error);
@@ -38,7 +37,6 @@ const Income = () => {
     fetchIncomes();
   }, []);
 
-  // ✅ Add new income
   const handleAddIncome = async (e) => {
     e.preventDefault();
     try {
@@ -58,7 +56,6 @@ const Income = () => {
     }
   };
 
-  // ✅ Delete income
   const handleDeleteIncome = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -75,7 +72,6 @@ const Income = () => {
     }
   };
 
-  // ✅ Download Excel
   const handleDownload = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -110,7 +106,6 @@ const Income = () => {
         internalActiveSection === "Income" ? "flex" : "hidden"
       }`}
     >
-      {/* ===== Income Overview Chart ===== */}
       <div className="bg-white shadow-md overflow-hidden rounded-2xl m-8 p-8">
         <div className="flex justify-between items-center mb-6">
           <div>
@@ -149,7 +144,6 @@ const Income = () => {
         )}
       </div>
 
-      {/* ===== Income List ===== */}
       <div className="flex-1 bg-white rounded-2xl m-8 p-5 shadow hover:shadow-md transition">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-lg">Income Sources</h3>
@@ -204,7 +198,6 @@ const Income = () => {
         </ul>
       </div>
 
-      {/* ===== Add Income Modal ===== */}
       <AnimatePresence>
         {showModal && (
           <motion.div
@@ -310,7 +303,6 @@ const Income = () => {
           </motion.div>
         )}
 
-        {/* ===== Delete Confirmation Modal ===== */}
         {deleteId && (
           <motion.div
             initial={{ opacity: 0 }}

@@ -11,7 +11,6 @@ const LoginForm = ({ onChange }) => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // 🧾 Login Submit Handler
   const onSubmit = async (data) => {
     try {
       setLoading(true);

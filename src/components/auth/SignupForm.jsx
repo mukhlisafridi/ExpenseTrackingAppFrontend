@@ -11,7 +11,6 @@ const SignupForm = ({ onChange }) => {
   const [profileImage, setProfileImage] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // 📁 Image drop handler
   const onDrop = (acceptedFiles) => {
     const file = acceptedFiles[0];
     setProfileImage(Object.assign(file, { preview: URL.createObjectURL(file) }));
@@ -23,13 +22,11 @@ const SignupForm = ({ onChange }) => {
     multiple: false,
   });
 
-  // 📤 Signup Submit Handler
   const onSubmit = async (data) => {
     try {
       setLoading(true);
       let imageUrl = "";
 
-      // 🖼️ Step 1: Upload image (if selected)
       if (profileImage) {
         const formData = new FormData();
         formData.append("image", profileImage);
@@ -43,7 +40,6 @@ const SignupForm = ({ onChange }) => {
         imageUrl = uploadRes.data.imageURL;
       }
 
-      // 🧾 Step 2: Create user
       const res = await axios.post(
         import.meta.env.VITE_BACKEND_URL + "/create",
         {
@@ -80,7 +76,6 @@ const SignupForm = ({ onChange }) => {
           </p>
         </div>
 
-        {/* Profile Upload */}
         <div
           {...getRootProps()}
           className="flex flex-col items-center w-max mx-auto mb-8 cursor-pointer"
@@ -105,7 +100,6 @@ const SignupForm = ({ onChange }) => {
           )}
         </div>
 
-        {/* Signup Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="flex flex-col md:flex-row md:space-x-5 space-y-5 md:space-y-0">
             <div className="flex-1">

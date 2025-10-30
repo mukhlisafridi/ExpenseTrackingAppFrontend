@@ -37,7 +37,6 @@ const Dashboard = ({ showPage }) => {
 
   const [loading, setLoading] = useState(true);
 
-  // ✅ Real-time data fetch
   const fetchDashboardData = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -47,9 +46,8 @@ const Dashboard = ({ showPage }) => {
         },
       });
       
-      console.log("Dashboard API Response:", res.data); // Debugging ke liye
+      console.log("Dashboard API Response:", res.data); 
       
-      // Backend response ko properly set karo
       setDashboard({
         totalBalance: res.data.totalBalance || 0,
         totalIncome: res.data.totalIncome || 0,
@@ -73,14 +71,12 @@ const Dashboard = ({ showPage }) => {
     }
   };
 
-  // ✅ Har 5 second baad auto update
   useEffect(() => {
     fetchDashboardData();
     const interval = setInterval(fetchDashboardData, 5000);
     return () => clearInterval(interval);
   }, []);
 
-  // Chart Data Preparation with fallbacks
   const financialOverviewData = [
     { 
       name: "Total Balance", 
@@ -112,7 +108,6 @@ const Dashboard = ({ showPage }) => {
 
   const recentTransactions = dashboard.recentTransactions || [];
 
-  // Loading state
   if (loading) {
     return (
       <div className={`w-full min-h-screen flex items-center justify-center bg-gray-50 ${internalActiveSection === "Dashboard" ? "block" : "hidden"}`}>
@@ -129,7 +124,6 @@ const Dashboard = ({ showPage }) => {
       <div className="flex-1 flex flex-col">
         <main className="p-6 max-sm:px-2 flex flex-col gap-6">
           
-          {/* ====== TOP STATS CARDS ====== */}
           <div className="flex flex-wrap gap-4">
             <div className="flex-1 min-w-[250px] bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
               <div className="flex items-center gap-3">
@@ -167,11 +161,8 @@ const Dashboard = ({ showPage }) => {
               </div>
             </div>
           </div>
-
-          {/* ====== RECENT TRANSACTIONS & FINANCIAL OVERVIEW ====== */}
           <div className="flex flex-col lg:flex-row gap-6">
             
-            {/* Recent Transactions */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg">Recent Transactions</h3>
@@ -214,13 +205,12 @@ const Dashboard = ({ showPage }) => {
                   ))
                 ) : (
                   <div className="text-center py-4">
-                    <p className="text-gray-500 text-sm">Koi recent transactions nahi hai</p>
+                    <p className="text-gray-500 text-sm">No Recent Transactions</p>
                   </div>
                 )}
               </ul>
             </div>
 
-            {/* Financial Overview Pie Chart */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition flex flex-col items-center justify-center">
               <h1 className="font-semibold text-lg mb-4">Financial Overview</h1>
               {financialOverviewData.some(item => item.value > 0) ? (
@@ -254,10 +244,8 @@ const Dashboard = ({ showPage }) => {
             </div>
           </div>
 
-          {/* ====== EXPENSES SECTION ====== */}
           <div className="flex flex-col lg:flex-row gap-6">
             
-            {/* Expenses List */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg">Recent Expenses</h3>
@@ -292,13 +280,12 @@ const Dashboard = ({ showPage }) => {
                   ))
                 ) : (
                   <div className="text-center py-4">
-                    <p className="text-gray-500 text-sm">Koi expenses nahi hai</p>
+                    <p className="text-gray-500 text-sm">No Expenses Found</p>
                   </div>
                 )}
               </ul>
             </div>
 
-            {/* Last 30 Days Expenses Bar Chart */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition flex flex-col items-center justify-center">
               <h1 className="text-start font-semibold text-lg mb-4">Last 30 Days Expenses</h1>
               {last30DaysExpensesData.length > 0 ? (
@@ -340,10 +327,8 @@ const Dashboard = ({ showPage }) => {
             </div>
           </div>
 
-          {/* ====== INCOME SECTION ====== */}
           <div className="flex flex-col lg:flex-row gap-6">
             
-            {/* Last 60 Days Income Pie Chart */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition flex flex-col items-center justify-center">
               <h1 className="font-semibold text-lg mb-4">Last 60 Days Income</h1>
               {last60DaysIncomeData.length > 0 ? (
@@ -373,7 +358,6 @@ const Dashboard = ({ showPage }) => {
               )}
             </div>
 
-            {/* Income List */}
             <div className="flex-1 bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg">Recent Income</h3>
@@ -408,7 +392,7 @@ const Dashboard = ({ showPage }) => {
                   ))
                 ) : (
                   <div className="text-center py-4">
-                    <p className="text-gray-500 text-sm">Koi income nahi hai</p>
+                    <p className="text-gray-500 text-sm">No Income Found</p>
                   </div>
                 )}
               </ul>

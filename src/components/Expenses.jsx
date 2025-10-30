@@ -25,7 +25,6 @@ const Expenses = () => {
     date: "",
   });
 
-  // ✅ Fetch all expenses
   const fetchExpenses = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -45,7 +44,6 @@ const Expenses = () => {
     fetchExpenses();
   }, []);
 
-  // ✅ Add Expense
   const handleAddExpense = async (e) => {
     e.preventDefault();
     try {
@@ -65,7 +63,6 @@ const Expenses = () => {
     }
   };
 
-  // ✅ Delete Expense
   const handleDeleteExpense = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -82,7 +79,6 @@ const Expenses = () => {
     }
   };
 
-  // ✅ Download Excel
   const handleDownload = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -117,7 +113,6 @@ const Expenses = () => {
         internalActiveSection === "Expenses" ? "flex" : "hidden"
       }`}
     >
-      {/* ===== Chart Section ===== */}
       <div className="w-full bg-gray-50 p-8">
         <div className="bg-white rounded-lg shadow-sm p-8">
           <div className="flex items-start justify-between mb-8">
@@ -176,7 +171,6 @@ const Expenses = () => {
         </div>
       </div>
 
-      {/* ===== Expense List Section ===== */}
       <div className="flex-1 bg-white rounded-2xl m-8 p-5 shadow hover:shadow-md transition">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-lg">All Expenses</h3>
@@ -190,7 +184,6 @@ const Expenses = () => {
           </div>
         </div>
         
-        {/* ✅ grid layout: 1 column mobile, 2 columns large */}
         <ul className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {expenses.length > 0 ? (
             expenses.map((exp) => (
@@ -233,8 +226,6 @@ const Expenses = () => {
           )}
         </ul>
       </div>
-
-      {/* ===== Add Expense Modal ===== */}
       <AnimatePresence>
         {showModal && (
           <motion.div
@@ -270,7 +261,7 @@ const Expenses = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, icon: e.target.value })
                     }
-                    placeholder="💸"
+                    placeholder=""
                     className="w-full border px-3 py-2 rounded-md focus:ring-2 focus:ring-purple-400 outline-none"
                   />
                 </div>
@@ -341,7 +332,6 @@ const Expenses = () => {
           </motion.div>
         )}
 
-        {/* ===== Delete Confirmation Modal ===== */}
         {deleteId && (
           <motion.div
             initial={{ opacity: 0 }}
